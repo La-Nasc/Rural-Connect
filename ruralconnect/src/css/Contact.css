@@ -1,0 +1,107 @@
+:root {
+  --fundo-claro: #f2f5f7;
+  --sucesso: #167a3a;
+  --sucesso-claro: #33b85c;
+  --texto-cinza: #3a3a3a;
+  --radius: 1rem;
+  --font-base: 'Inter', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: var(--font-base);
+  background: var(--fundo-claro);
+  padding-top:72px; /* compensa navbar fixa */
+}
+
+/* Navbar */
+.bg-gradiente { background: linear-gradient(90deg, #0f3d2e, #167a3a) !important; }
+.navbar-brand {
+  font-family: var(--font-base); 
+  font-weight: bold; 
+  color: #fff !important;
+}
+
+/* Título e Formulário */
+h2 { color: #1b1b1b; margin-bottom:1rem; }
+.revela {
+  opacity:0; transform:translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.revela.ativo {
+  opacity:1; transform:translateY(0);
+}
+
+.form-label { font-weight:500; }
+.form-control:focus {
+  border-color: var(--sucesso);
+  box-shadow: 0 0 0 .2rem rgba(22,122,58,.25);
+}
+
+/* campos inválidos */
+.form-control.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .25) !important;
+}
+
+/* campos válidos */
+.form-control.is-valid {
+  border-color: #28a745 !important;
+  box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .25) !important;
+}
+
+
+/* Remove ícones de fundo */
+.form-control.is-valid,
+.form-control.is-invalid {
+  background-image: none !important;
+}
+
+/* Botão */
+.btn-sucesso {
+  background: var(--sucesso) !important;
+  color: #fff !important;
+  border: none;
+}
+.btn-sucesso:hover {
+  background: var(--sucesso-claro) !important;
+}
+
+/* Rodapé */
+.bg-escuro { background: #1b1b1b !important; color: #fff; }
+
+/* Mensagens de feedback */
+.msg-sucesso, .msg-erro {
+  margin-top: 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  text-align: center;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.5s ease forwards;
+  transition: all 0.4s ease;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.msg-sucesso {
+  background-color: rgba(51, 184, 92, 0.12);
+  color: var(--sucesso);
+  border: 1px solid rgba(51, 184, 92, 0.3);
+}
+
+.msg-erro {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #c53030;
+  border: 1px solid rgba(220, 53, 69, 0.25);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
